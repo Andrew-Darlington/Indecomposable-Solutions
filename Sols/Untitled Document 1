@@ -1,0 +1,41 @@
+IsHomomorphism := function(f, dom, codom)
+    local x,y,fx,fy,fxy;
+    for x in dom do
+      for y in dom do
+        fx := Image(f, FromSkewbrace2Mul(dom, [x])[1]);
+        fy := Image(f, FromSkewbrace2Mul(dom, [y])[1]);
+        fxy := Image(f, FromSkewbrace2Mul(dom, [x+y])[1]);
+        if not FromMul2Skewbrace(codom, [fx])[1]+FromMul2Skewbrace(codom, [fy])[1] = FromMul2Skewbrace(codom, [fxy])[1] then
+          return false;
+        fi;
+      od;
+    od;
+    return true;
+ end;
+
+
+AutomorphismGroupAsMul := function(B)
+  local f,autgrp,autgens,mul,autmul,autmulelts;
+
+  autgens := [];
+  mul := UnderlyingMultiplicativeGroup(B);
+  autmul := AutomorphismGroup(mul);
+  autmulelts := Set(autmul);
+
+  while not IsEmpty(autmulelts) do
+     f := Random(autmulelts);
+     if IsHomomorphism(f,B,B) then
+        Add(autgens,f);
+        SubtractSet(autmulelts,Set(Subgroup(autmul,autgens)));
+     else
+        SubtractSet(autmulelts,Set(RightCoset(Subgroup(autmul,autgens),f)));
+     fi;
+  od;
+
+  autgrp := Subgroup(autmul, autgens); 
+  SetIsAutomorphismGroupOfSkewbrace(autgrp, true);
+  SetIsAutomorphismGroup(autgrp, true);
+  SetAutomorphismDomain(autgrp, B);
+
+  return autgrp;
+end;
