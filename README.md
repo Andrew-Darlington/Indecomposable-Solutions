@@ -1,34 +1,15 @@
-# Indecomposable-Solutions
-Code related to preprint "Indecomposable solutions with permutation brace of size p^3 and permutation braces of small sizes"
+This repository contains code related to the preprint:
 
+"Indecomposable solutions with permutation brace of size p^3 and permutation braces of small sizes"
 
- # Data
-Every file IndSols-n.g in folder Sols contains involutive indecomposable cycle sets with the permutation brace of size n.
+Authors: Andrew Darlington and Magdalena Wiertel
 
- # Script 
- Script IndSols.g contains functions useful to read the data. Function SmallIndSol(n, k) returns all solutions with the permutation brace SmallBrace(n, k), SmallIndSolOrd(n) gives all solutions with the permutation brace of size n, NrIndSolsOrd(n) computes the number of such solutions. 
+The repository contains the subdirectory
 
- # Example:
+results -- contains our uptodate data produced by running 'Indecomposable Solutions.g'
 
-In this example, we compute the number of multipermutation indecomposable solutions with the permutation brace of size n. 
+The file guide.pdf contains information, along with examples, for using both GAP scripts
 
+We assume that the code runs in an uptodate version of GAP 
 
-```
-LoadPackage("YangBaxter");
-Read("IndSols.g");
-
-NumberOfMultipermutation := function(n)
-    local count, brace, sol;
-    count := 0;
-    for brace in SmallIndSolOrd(n) do
-        for sol in brace do 
-            if IsMultipermutation(CycleSet(sol)) then 
-                count := count +1; 
-            fi;
-        od; 
-    od;
-    return count;
-end;
-
-NumberOfMultipermutation(16);
-```
+Last updated July 2026

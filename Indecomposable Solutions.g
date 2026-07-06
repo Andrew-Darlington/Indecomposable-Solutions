@@ -196,22 +196,3 @@ IndecomposableSolutionsOrder := function(n)
 #	return L;
 end;
 
-
-# For every brace of size 1 to 31 the loop goes through all elements of this brace, 
-# if the lambda-orbit generates the whole group, then the size of a brace and the id of the brace are printed.
-# Then for all core-free subgroups of Stab(x), the size of the constructed solution is printed
-#for n in [1..31] do
-#  for k in [1..NrSmallBraces(n)] do
-#    br := SmallBrace(n,k);
-#    for x in br do
-#      if Order(generated_by_lambda_orbit(br, x))=n then
-#	Print("n=", n, ", k=", k, "\c\n");
-#	for K in my_core_free_subgroups(br, x) do 
-#      Display(Size(Solution(br, K, x)));
-#	od;
-#	Print("--\c\n");
-#     fi;
-#    od;
-#  od;
-#od;
-
