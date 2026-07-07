@@ -40,53 +40,38 @@ Authors: Andrew Darlington and Magdalena Wiertel
 \section*{1. Repo structure}
 
 \begin{itemize}[noitemsep]
-    \item A main script \texttt{Indecomposable Solutions.g} and an access script \texttt{IndSols.g}
-    \item \texttt{computed-data/} --- contains results from \texttt{Indecomposable Solutions.g} of orders 2--107, excluding 32, 64, 80, 81 and 96.
-    \item \texttt{results/} --- stores results from \texttt{Indecomposable Solutions.g}.
+    \item A main script \texttt{indecomposable-solutions.g} and an access script \texttt{data.g}.
+    \item \texttt{results/} --- stores results from \texttt{indecomposable-solutions.g}. The directory initially contains the results of order 2--107, excluding 32, 64, 80, 81 and 96.
 \end{itemize}
 
 \section*{2. Running the main script}
 
-The main script is \texttt{Indecomposable Solutions.g}. For a given positive integer $n$ and an optional positive integer $k$ (between $1$ and the number of braces of order $n$), this can be run interactively as follows:
+The main script is \texttt{indecomposable-solutions.g}. For a given positive integer $n$ and an optional positive integer $k$ (between $1$ and the number of braces of order $n$), this can be run interactively as follows:
 
 \begin{lstlisting}
 % gap
-% Read("Indecomposable Solutions.g");
+% Read("indecomposable-solutions.g");
 \end{lstlisting}
-followed by either
-\begin{verbatim}
-IndecomposableSolutionsOrder(n);
-\end{verbatim}
-or
-\begin{verbatim}
-IndecomposableSolutions(n,k);
-\end{verbatim}
-
-The first function computes the full list of indecomposable solutions with permutation brace of size $n$. The second function computes the list of indecomposable solutions with permutation brace isomorphic to \texttt{SmallBrace(n,k)}, the $k$th brace of order $n$.
-
-The main results are stored in \texttt{results/IndSols-n.g}, with the format being identical to that for the material stored in \texttt{computed-data}.
+The script then comes with the following two functions:
+\begin{itemize}[noitemsep]
+	\item \texttt{AllIndecomposableSolutions(n)} --- computes the full list of indecomposable solutions with permutation brace of size $n$.
+	\item \texttt{IndecomposableSolutions(n,k)} --- computes the list of indecomposable solutions with permutation brace isomorphic to \texttt{SmallBrace(n,k)}, the $k$th brace of order $n$.
+\end{itemize}
 
 \section*{3. Running the access functions}
 
-The repo comes with a secondary script, \texttt{IndSols.g}, intended to be used for accessing the data produced by the main script. Suppose therefore, one has the file \texttt{IndSols-n.g} for some $n$ stored in the \texttt{results} directory. The script \texttt{IndSols.g} is run interactively as follows:
+The repo comes with a secondary script, \texttt{data.g}, intended to be used for accessing the data produced by the main script. Suppose therefore, one has the file \texttt{IndSols-n.g} for some $n$ stored in the \texttt{results} directory. The script \texttt{data.g} is run interactively as follows:
 \begin{lstlisting}
 % gap
-% Read("IndSols.g");
+% Read("data.g");
 \end{lstlisting}
 
 The script contains the following access functions:
 \begin{itemize}[noitemsep]
-	\item \texttt{SmallIndSol(n,k);} --- returns the list of indecomposable solutions with permutation brace \texttt{SmallBrace(n,k)}.
-	\item \texttt{SmallIndSolOrd(n);} --- returns the list $L$ such that the entries of $L$ correspond to \texttt{SmallIndSol(n,k)} for $1 \leq k \leq$ \texttt{NrSmallBraces(n)}.
-	\item \texttt{NrIndSols(n,k);} --- returns the number of indecomposable solutions with permutation brace \texttt{SmallBrace(n,k)}, that is the size of the list \texttt{SmallIndSol(n,k)}.
-	\item \texttt{NrIndSolsOrd(n);} --- returns the total number of indecomposable solutions with permutation brace of size $n$.
+	\item \texttt{AllSmallIndSols(n)} --- returns the list $L$ such that the entries of $L$ correspond to \texttt{SmallIndSols(n,k)} for $1 \leq k \leq$ \texttt{NrSmallBraces(n)}.
+	\item \texttt{SmallIndSols(n,k)} --- returns the list of indecomposable solutions with permutation brace \texttt{SmallBrace(n,k)}.
+	\item \texttt{SmallIndSol(n,k,i)} --- returns the $i$th indecomposable solution with permutation brace \texttt{SmallBrace(n,k)}.
+	\item \texttt{NrAllSmallIndSols(n)} --- returns the total number of indecomposable solutions with permutation brace of size $n$.
+	\item \texttt{NrSmallIndSols(n,k)} --- returns the number of indecomposable solutions with permutation brace \texttt{SmallBrace(n,k)}, that is the size of the list \texttt{SmallIndSol(n,k)}.
 \end{itemize}
-We note that the solutions are in fact stored as matrices and are not identically cycle set or solution objects. Given a solution, say \texttt{sol:=SmallIndSols(n,k)[i]}, as above, the corresponding cycle set, \texttt{C}, is constructed by running
-\begin{verbatim}
-	C:=CycleSet(sol);
-\end{verbatim}
-the corresponding solution, \texttt{r}, is then constructed by running
-\begin{verbatim}
-	r:=CycleSet2YB(C);
-\end{verbatim}
 \end{document}

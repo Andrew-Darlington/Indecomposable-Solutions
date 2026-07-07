@@ -172,18 +172,11 @@ local B,A,x,StabPairs,SolutionList,ElmCoreFree,PairSol,K,S,sol,IndecompSols,pair
 		Add(IndecompSols,Solution(B,pair.sub,pair.gen));
 	od;	
 	return IndecompSols; #contains the pairs (x,K) which generate non-isomorphic indecomposable solutions
-#	if IsEmpty(SolutionList) then
-#		Print("\n");
-#		return "no indecomposable solutions";
-#	else
-#		Print("\n");
-#		return SolutionList;
-#	fi;
 end;
 
-IndecomposableSolutionsOrder := function(n)
+AllIndecomposableSolutions := function(n)
 	local file,L,k,output;
-	file := Concatenation("Code/gap code/IndSols/Sols/IndSols-",String(n),".g");
+	file := Concatenation("results/IndSols-",String(n),".g");
 	output := OutputTextFile(file,false);
 	PrintTo(file,Concatenation("INDECOMPSOLS[",String(n),"] := "));
 	L := [];
