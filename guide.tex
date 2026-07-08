@@ -70,10 +70,52 @@ The repo comes with a secondary script, \texttt{data.g}, intended to be used for
 
 The script contains the following access functions:
 \begin{itemize}[noitemsep]
-	\item \texttt{AllSmallIndSols(n)} --- returns the list $L$ such that the entries of $L$ correspond to \texttt{SmallIndSols(n,k)} for $1 \leq k \leq$ \texttt{NrSmallBraces(n)}.
+	\item \texttt{AllSmallIndSols(n)} --- returns the list of indecomposable solutions with permutation brace of size $n$. This list is ordered with respect to the braces that produce them (note that it is possible for a given brace to produce no solutions, one solution, or multiple solutions).
 	\item \texttt{SmallIndSols(n,k)} --- returns the list of indecomposable solutions with permutation brace \texttt{SmallBrace(n,k)}.
 	\item \texttt{SmallIndSol(n,k,i)} --- returns the $i$th indecomposable solution with permutation brace \texttt{SmallBrace(n,k)}.
 	\item \texttt{NrAllSmallIndSols(n)} --- returns the total number of indecomposable solutions with permutation brace of size $n$.
 	\item \texttt{NrSmallIndSols(n,k)} --- returns the number of indecomposable solutions with permutation brace \texttt{SmallBrace(n,k)}, that is the size of the list \texttt{SmallIndSol(n,k)}.
 \end{itemize}
+
+\section*{4. Example output}
+We demonstrate the use of our code and its output as follows:
+\begin{lstlisting}
+gap> AllIndecomposableSolutions(4);
+INDECOMPSOLS[4] := [ [ [ [ 4, 3, 1, 2 ], [ 4, 3, 1, 2 ], [ 4, 3, 1, 2 ], [ 4, 3, 1, 2 ] ] ], 
+[ [ [ 4, 3, 2, 1 ], [ 2, 1, 4, 3 ], [ 4, 3, 2, 1 ], [ 2, 1, 4, 3 ] ] ], 
+[  ], [ [ [ 4, 3, 1, 2 ], [ 4, 3, 1, 2 ], [ 3, 4, 2, 1 ], [ 3, 4, 2, 1 ] ] 
+] ];
+gap> IndecomposableSolutions(4,1);
+[ [ [ 3, 4, 2, 1 ], [ 3, 4, 2, 1 ], [ 3, 4, 2, 1 ], [ 3, 4, 2, 1 ] ] ]
+\end{lstlisting}
+For storage purposes, the main script outputs lists of matrices instead of solutions or cycle sets. These can be readily used to produce solutions as follows:
+\begin{lstlisting}
+gap> sol := IndecomposableSolutions(4,1)[1];
+[ [ 3, 4, 2, 1 ], [ 3, 4, 2, 1 ], [ 3, 4, 2, 1 ], [ 3, 4, 2, 1 ] ]
+gap> C:=CycleSet(sol);
+<A cycle set of size 4>
+gap> r:=CycleSet2YB(C);
+<A set-theoretical solution of size 4>
+\end{lstlisting}
+Below is a demonstration of the use of \texttt{data.g}:
+\begin{lstlisting}
+gap> AllSmallIndSols(4);
+[ <A set-theoretical solution of size 4>, <A set-theoretical solution of size 
+4>, <A set-theoretical solution of size 4> ]
+gap> SmallIndSols(8,18);
+[ <A set-theoretical solution of size 4>, <A set-theoretical solution of size 
+8> ]
+gap> SmallIndSol(8,18,1);
+<A set-theoretical solution of size 4>
+gap> SmallIndSol(8,18,2);
+<A set-theoretical solution of size 8>
+\end{lstlisting}
+We highlight that both \texttt{AllSmallIndSols(n)} and \texttt{SmallIndSols(n,k)} produce \textbf{lists}, but that \texttt{SmallIndSol(n,k,i)} is \textbf{not} a list.
+\newpage
+\begin{lstlisting}
+gap> NrAllSmallIndSols(8);
+13
+gap> NrSmallIndSols(8,18);
+2
+\end{lstlisting}
 \end{document}
