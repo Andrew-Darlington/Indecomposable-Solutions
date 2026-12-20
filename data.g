@@ -38,9 +38,27 @@ AllSmallIndSols := function(n)
 end;
 
 NrSmallIndSols := function(n,k)
-   return Size(SmallIndSols(n,k));
+   local file, ksols, kisol, i;
+   file := Concatenation("results/IndSols-",String(n),".g");
+   Read(file);
+   ksols := INDECOMPSOLS[n][k];
+   i:=0;
+   for kisol in ksols do
+     i:=i+1;
+   od;
+   return i;
 end;
 
 NrAllSmallIndSols := function(n)
-   return Size(AllSmallIndSols(n));
+   local file, sols, kisol, ksols, i;
+   file := Concatenation("results/IndSols-",String(n),".g");
+   Read(file);
+   sols := INDECOMPSOLS[n];
+   i:=0;
+   for ksols in sols do
+      for kisol in ksols do
+         i:=i+1;
+      od;
+   od;
+   return i;
 end;
