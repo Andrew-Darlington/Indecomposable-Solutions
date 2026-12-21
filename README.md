@@ -12,4 +12,4 @@ The file guide.pdf contains information, along with examples, for using both GAP
 
 We assume that the code runs in an uptodate version of GAP 
 
-Last updated July 2026
+Last updated December 2026

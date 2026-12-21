@@ -97,10 +97,7 @@ AutomorphismGroupAsMul := function(obj)
     fi;
   od;
 
-  s := Subgroup(aut, lst); 
-  SetIsAutomorphismGroupOfSkewbrace(s, true);
-  SetIsAutomorphismGroup(s, true);
-  SetAutomorphismDomain(s, obj);
+  s := Subgroup(aut, lst);
 
   return s;
 end;
@@ -142,11 +139,6 @@ AutomorphismGroupAsMulOptimized :=  function(obj)
   else
     s := Group(lst);
   fi;
-
-  SetIsAutomorphismGroupOfSkewbrace(s, true);
-  SetIsAutomorphismGroup(s, true);
-  SetAutomorphismDomain(s, obj);
-
   return s;
 end;
 
